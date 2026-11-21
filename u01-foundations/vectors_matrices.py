@@ -9,8 +9,9 @@ import numpy as np
 X = np.array([[1.0, 1.2, 3],     # first column of 1s gives the intercept
               [1.0, 1.5, 3],
               [1.0, 2.0, 4],
-              [1.0, 2.6, 5]])
-y = np.array([18.0, 22.0, 30.0, 39.0])
+              [1.0, 2.6, 5],
+              [1.0, 3.6, 6]])   #added fifth house
+y = np.array([18.0, 22.0, 30.0, 39.0, 45.0])
 
 print("shape of X:", X.shape)
 print("dot product of rows 0 and 1:", X[0] @ X[1])
@@ -21,3 +22,14 @@ w = np.linalg.solve(X.T @ X, X.T @ y)
 print("weights w0, w1, w2:", np.round(w, 3))
 print("predicted prices:", np.round(X @ w, 2))
 print("norm of the error vector:", round(np.linalg.norm(X @ w - y), 3))
+
+#OBSERVATION
+"""shape of X: (5, 3)
+dot product of rows 0 and 1: 11.8
+X transpose X:
+ [[ 5.   10.9  21.  ]
+ [10.9  27.41 50.7 ]
+ [21.   50.7  95.  ]]
+weights w0, w1, w2: [-3.487  1.933  7.16 ]
+predicted prices: [20.31 20.89 29.02 37.34 46.43]
+norm of the error vector: 3.514"""

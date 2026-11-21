@@ -30,5 +30,10 @@ print("gradient of g at (4, 1): exact", grad_g(v),
       "numerical", np.round(num, 3))
 
 for step in range(1, 6):        # gradient descent, learning rate 0.2
-    v = v - 0.2 * grad_g(v)
+    v = v - 0.6 * grad_g(v)
     print(f"step {step}: v = {np.round(v, 3)}  g(v) = {g(v):.4f}")
+
+#OBSERVATION
+#step 5: v = [ 1.233 -1.999]  g(v) = 0.0544 for learning rate as 0.05, slowly converges
+#step 5: v = [ 1.001 -2.233]  g(v) = 0.1088 for learning rate as 0.4, converges fastest
+#step 5: v = [  0.999 -18.135]  g(v) = 520.6584 for ;earning rate as 0.6, diverges
